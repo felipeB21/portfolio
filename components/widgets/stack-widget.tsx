@@ -1,4 +1,3 @@
-// components/widgets/stack-widget.tsx
 'use client'
 
 import {
@@ -11,20 +10,7 @@ import {
 } from 'motion/react'
 import Image from 'next/image'
 import { useRef } from 'react'
-
-const CDN = 'https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons'
-
-const STACK = [
-  { name: 'Swift', icon: 'swift' },
-  { name: 'Xcode', icon: 'xcode' },
-  { name: 'Next.js', icon: 'nextjs' },
-  { name: 'TypeScript', icon: 'typescript' },
-  { name: 'Rust', icon: 'rust' },
-  { name: 'Python', icon: 'python' },
-  { name: 'PostgreSQL', icon: 'postgresql' },
-  { name: 'Supabase', icon: 'supabase' },
-  { name: 'Tailwind', icon: 'tailwindcss' },
-]
+import { iconUrl, STACK } from '@/lib/stack'
 
 type DockIconProps = {
   name: string
@@ -50,7 +36,7 @@ function DockIcon({ name, icon, mouseX }: DockIconProps) {
       className="group relative flex shrink-0 items-center justify-center rounded-ui-icon bg-white shadow-ui-card"
     >
       <Image
-        src={`${CDN}/${icon}/${icon}-original.svg`}
+        src={iconUrl(icon)}
         alt={name}
         width={32}
         height={32}
@@ -75,7 +61,7 @@ export default function StackWidget() {
       aria-label="Stack"
       onPointerMove={(e) => e.pointerType === 'mouse' && mouseX.set(e.clientX)}
       onPointerLeave={() => mouseX.set(Infinity)}
-      className="mx-auto mt-10 flex w-fit max-w-full flex-wrap items-end justify-center gap-2 rounded-ui-widget border border-white/60 bg-white/50 p-3 shadow-ui-widget backdrop-blur-xl backdrop-saturate-150 md:h-18.5 md:flex-nowrap"
+      className="mx-auto mt-10 flex h-18.5 w-fit max-w-full items-end justify-center gap-2 rounded-ui-widget border border-white/60 bg-white/50 p-3 shadow-ui-widget backdrop-blur-xl backdrop-saturate-150"
     >
       {STACK.map((item) => (
         <DockIcon key={item.name} {...item} mouseX={mouseX} />

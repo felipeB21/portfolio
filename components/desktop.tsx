@@ -1,4 +1,3 @@
-// components/desktop.tsx
 'use client'
 
 import { motion } from 'motion/react'
@@ -11,10 +10,7 @@ export function Desktop({ children }: { children: React.ReactNode }) {
 
   return (
     <DesktopContext value={ref}>
-      <div
-        ref={ref}
-        className="relative flex flex-1 flex-col items-start gap-4 p-4 md:flex-row md:justify-between md:p-6"
-      >
+      <div ref={ref} className="relative flex flex-1 flex-col">
         {children}
       </div>
     </DesktopContext>
@@ -37,7 +33,7 @@ export function DraggableWidget({
       dragElastic={0.1}
       dragMomentum={false}
       whileDrag={{ scale: 1.04, zIndex: 20 }}
-      className={`cursor-grab select-none active:cursor-grabbing ${className}`}
+      className={`touch-none cursor-grab select-none active:cursor-grabbing ${className}`}
     >
       {children}
     </motion.div>

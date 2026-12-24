@@ -7,6 +7,9 @@ import RemindersWidget from '@/components/widgets/reminders-widget'
 import SpotifyWidget from '@/components/widgets/spotify-widget'
 import WeatherWidget from '@/components/widgets/weather-widget'
 import CalendarWidget from '@/components/widgets/calendar-widget'
+import { createMetadata } from '@/lib/seo'
+
+export const metadata = createMetadata({ path: '/' })
 
 export default function Home() {
   return (

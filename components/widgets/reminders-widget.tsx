@@ -4,8 +4,8 @@ import { Circle, CircleCheck } from 'lucide-react'
 import { useState } from 'react'
 
 const REMINDERS = [
-  { title: 'Swift basics', done: false },
-  { title: 'SwiftUI', done: false },
+  { title: 'Swift basics', done: true },
+  { title: 'SwiftUI', done: true },
   { title: 'Ship my first app', done: false },
   { title: 'Systems Analysis', done: false },
 ]
