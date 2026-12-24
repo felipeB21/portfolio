@@ -1,26 +1,75 @@
-@import "tailwindcss";
-
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
+@import 'tailwindcss';
 
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --font-sans:
+    -apple-system, BlinkMacSystemFont, 'SF Pro Display', 'SF Pro Text', var(--font-inter),
+    sans-serif;
+  --font-mono: ui-monospace, 'SF Mono', var(--font-jetbrains), monospace;
+
+  --color-sys-red: #ff3b30;
+  --color-sys-orange: #ff9500;
+  --color-sys-yellow: #ffcc00;
+  --color-sys-green: #34c759;
+  --color-sys-mint: #00c7be;
+  --color-sys-teal: #30b0c7;
+  --color-sys-cyan: #32ade6;
+  --color-sys-blue: #007aff;
+  --color-sys-indigo: #5856d6;
+  --color-sys-purple: #af52de;
+  --color-sys-pink: #ff2d55;
+  --color-sys-brown: #a2845e;
+
+  --color-sys-gray: #8e8e93;
+  --color-sys-gray-2: #aeaeb2;
+  --color-sys-gray-3: #c7c7cc;
+  --color-sys-gray-4: #d1d1d6;
+  --color-sys-gray-5: #e5e5ea;
+  --color-sys-gray-6: #f2f2f7;
+
+  --color-sys-bg: #f2f2f7;
+  --color-sys-bg-secondary: #ffffff;
+  --color-sys-bg-tertiary: #f2f2f7;
+  --color-sys-surface: #ffffff;
+
+  --color-sys-label: #000000;
+  --color-sys-label-secondary: rgba(60, 60, 67, 0.6);
+  --color-sys-label-tertiary: rgba(60, 60, 67, 0.3);
+  --color-sys-label-quaternary: rgba(60, 60, 67, 0.18);
+
+  --color-sys-fill: rgba(120, 120, 128, 0.2);
+  --color-sys-fill-secondary: rgba(120, 120, 128, 0.16);
+  --color-sys-fill-tertiary: rgba(118, 118, 128, 0.12);
+  --color-sys-fill-quaternary: rgba(116, 116, 128, 0.08);
+
+  --color-sys-separator: rgba(60, 60, 67, 0.29);
+  --color-sys-separator-opaque: #c6c6c8;
+
+  --radius-ui-sm: 0.625rem;
+  --radius-ui-md: 0.75rem;
+  --radius-ui-lg: 0.875rem;
+  --radius-ui-xl: 1rem;
+  --radius-ui-widget: 1.375rem;
+  --radius-ui-icon: 1.125rem;
+  --radius-ui-sheet: 2.375rem;
+  --radius-ui-pill: 9999px;
+
+  --shadow-ui-card: 0 2px 10px rgba(0, 0, 0, 0.05), 0 0 1px rgba(0, 0, 0, 0.08);
+  --shadow-ui-widget: 0 10px 30px rgba(0, 0, 0, 0.08), 0 1px 4px rgba(0, 0, 0, 0.04);
+  --shadow-ui-popover: 0 12px 40px rgba(0, 0, 0, 0.14);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+:root {
+  color-scheme: light;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background-color: var(--color-sys-bg);
+  color: var(--color-sys-label);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+html {
+  scrollbar-gutter: stable;
 }
